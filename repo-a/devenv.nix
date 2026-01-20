@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
-  packages = [ pkgs.hello ];
+  packages = [
+    pkgs.hello
+    inputs.shared-lib.packages.${pkgs.system}.default
+  ];
 }

@@ -2,4 +2,4 @@ inputs:
   nixpkgs:
     url: github:NixOS/nixpkgs/nixos-unstable
   shared-lib:
-    url: path:../shared-lib
+    url: git+file:../?dir=shared-lib
