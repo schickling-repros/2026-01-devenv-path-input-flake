@@ -87,11 +87,11 @@ shared-lib/flake.nix
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };
-        # Mimic devenv's generated wrapper that is untracked (see README steps).
-        _ = import ./.devenv.flake.nix;
+        # Force evaluation of the generated wrapper (see README steps).
+        generated = import ./.devenv.flake.nix;
       in
       {
-        packages.default = pkgs.hello;
+        packages.default = builtins.seq generated pkgs.hello;
       }
     );
 }
