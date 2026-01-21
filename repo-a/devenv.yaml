@@ -3,3 +3,4 @@ inputs:
     url: github:NixOS/nixpkgs/nixos-unstable
   shared-lib:
     url: git+file:../?dir=shared-lib
+    flake: false

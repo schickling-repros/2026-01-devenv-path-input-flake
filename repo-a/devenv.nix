@@ -1,7 +1,10 @@
 { pkgs, inputs, ... }:
+let
+  generated = import (inputs.shared-lib + "/.devenv.flake.nix");
+in
 {
   packages = [
     pkgs.hello
-    inputs.shared-lib.packages.${pkgs.system}.default
+    (builtins.seq generated pkgs.hello)
   ];
 }
